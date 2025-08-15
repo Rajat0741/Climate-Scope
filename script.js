@@ -33,6 +33,8 @@ const feels_like_2 = document.getElementById("feels-like-2")
 const feels_like_f = document.getElementById("feels-like-f")
 const current_location = document.getElementById("current-location")
 
+const key = /* Your key here */
+
 document.addEventListener('DOMContentLoaded', 
 	async function () {
 	let defaultLocation = "New Delhi"; // Default location
@@ -84,7 +86,7 @@ async function main() {
 }
 
 async function fetchdata(city) {
-	let url = `https://api.weatherapi.com/v1/current.json?key=79a253c71f9745c288e111324250608&q=${city}&aqi=yes`;
+	let url = `https://api.weatherapi.com/v1/current.json?key=${key}&q=${city}&aqi=yes`;
 	try {
 		const response = await fetch(url);
 		const result = await response.json();
