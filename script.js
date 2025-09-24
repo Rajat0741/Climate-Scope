@@ -32,6 +32,8 @@ const current_temperature_f = document.getElementById("current-temperature-f")
 const feels_like_2 = document.getElementById("feels-like-2")
 const feels_like_f = document.getElementById("feels-like-f")
 const current_location = document.getElementById("current-location")
+const loader = document.getElementById("loader")
+const errorContainer = document.getElementById("error-container")
 
 const key = /* Your key here */
 
@@ -52,14 +54,14 @@ current_location.addEventListener('click', function () {
 				if (fetched_data) {
 					updateUI(fetched_data);
 				} else {
-					alert("Unable to fetch weather data for your location.");
+					showError("Unable to fetch weather data for your location.");
 				}
 			},
 			function (error) {
-				alert(`Unable to fetch your location, Make sure location services are enabled on your device.`);
+				showError(`Unable to fetch your location. Make sure location services are enabled on your device.`);
 			});
 	} else {
-		alert("Geolocation is not supported by this browser.");
+		showError("Geolocation is not supported by this browser.");
 	}
 });
 
@@ -77,22 +79,36 @@ search_button.addEventListener('click', function () {
 
 async function main() {
 	let loc = search.value
+	if (!loc) {
+		showError("Please enter a city name.");
+		return;
+	}
 	let fetched_data = await fetchdata(loc);
-	if (fetched_data) {
+	if (fetched_data && !fetched_data.error) {
 		updateUI(fetched_data);
+		search.value = ""
 	} else {
-		alert("City not found. Please try again.");
+		showError("City not found. Please try again.");
 	}
 }
 
 async function fetchdata(city) {
+	loader.style.display = 'block';
+	hideError();
 	let url = `https://api.weatherapi.com/v1/current.json?key=${key}&q=${city}&aqi=yes`;
 	try {
 		const response = await fetch(url);
 		const result = await response.json();
+		loader.style.display = 'none';
+		if (result.error) {
+			showError(result.error.message);
+			return null;
+		}
 		return result
 	} catch (error) {
-		alert(`Fetch Error: ${error}`);
+		loader.style.display = 'none';
+		showError(`Fetch Error: ${error}`);
+		return null;
 	}
 }
 
@@ -196,3 +212,11 @@ function setAQIColor(element, value, type) {
 	element.classList.add(color);
 }
 
+function showError(message) {
+	errorContainer.innerText = message;
+	errorContainer.style.display = 'block';
+}
+
+function hideError() {
+	errorContainer.style.display = 'none';
+}
