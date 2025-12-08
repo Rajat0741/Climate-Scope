@@ -35,6 +35,6 @@ You will need a modern web browser to run this application.
 
 ## API Key
 
-The application uses the [WeatherAPI.com](https://www.weatherapi.com/) to fetch weather data. The API key is not included in the `script.js` file.You should use your own API key.
+The application uses the [OpenWeatherMap](https://openweathermap.org/api) to fetch weather data. The API key is not included in the `script.js` file.You should use your own API key.
 
 
